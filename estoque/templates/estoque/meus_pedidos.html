@@ -1,0 +1,29 @@
+{% extends 'estoque/base.html' %}
+{% block titulo %}Meus pedidos{% endblock %}
+{% block conteudo %}
+<h1>Meus pedidos</h1>
+<p><a class="botao" href="{% url 'novo_pedido' %}">Novo pedido</a></p>
+<div class="tabela-rolagem">
+  <table>
+    <thead><tr><th>Nº</th><th>Data</th><th>Material</th><th>Qtd</th><th>Justificativa</th><th>Situação</th></tr></thead>
+    <tbody>
+      {% for p in pedidos %}
+      <tr>
+        <td>{{ p.pk }}</td>
+        <td>{{ p.data|date:"d/m/Y H:i" }}</td>
+        <td>{{ p.material.nome }}</td>
+        <td>{{ p.quantidade }}</td>
+        <td>{{ p.justificativa }}</td>
+        <td>
+          {% if p.status == 'A' %}<span class="ok">Atendido</span>
+          {% elif p.status == 'R' %}<span class="sem">Recusado</span><br>Motivo: {{ p.motivo_recusa }}
+          {% else %}<strong>Pendente</strong>{% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">Você ainda não fez pedidos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

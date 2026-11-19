@@ -1,0 +1,59 @@
+{% extends 'estoque/base.html' %}
+{% block titulo %}Pedidos{% endblock %}
+{% block conteudo %}
+<h1>Pedidos pendentes</h1>
+<div class="tabela-rolagem">
+  <table>
+    <thead><tr><th>Nº</th><th>Data</th><th>Solicitante</th><th>Setor</th><th>Material</th><th>Qtd</th><th>Saldo</th><th>Justificativa</th><th>Ação</th></tr></thead>
+    <tbody>
+      {% for p in pendentes %}
+      <tr>
+        <td>{{ p.pk }}</td>
+        <td>{{ p.data|date:"d/m/Y H:i" }}</td>
+        <td>{{ p.solicitante.get_full_name|default:p.solicitante.username }}</td>
+        <td>{{ p.setor }}</td>
+        <td>{{ p.material.nome }}</td>
+        <td>{{ p.quantidade }}</td>
+        <td>{{ p.material.saldo }}</td>
+        <td>{{ p.justificativa }}</td>
+        <td class="acoes">
+          <form method="post" action="{% url 'atender_pedido' p.pk %}">
+            {% csrf_token %}<button class="botao">Atender</button>
+          </form>
+          <form method="post" action="{% url 'recusar_pedido' p.pk %}">
+            {% csrf_token %}
+            <input type="text" name="motivo" placeholder="Motivo da recusa" required>
+            <button class="botao botao-perigo">Recusar</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="9">Nenhum pedido pendente.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Últimos pedidos decididos</h2>
+<div class="tabela-rolagem">
+  <table>
+    <thead><tr><th>Nº</th><th>Solicitante</th><th>Setor</th><th>Material</th><th>Qtd</th><th>Situação</th><th>Decidido por</th><th>Quando</th></tr></thead>
+    <tbody>
+      {% for p in decididos %}
+      <tr>
+        <td>{{ p.pk }}</td>
+        <td>{{ p.solicitante.get_full_name|default:p.solicitante.username }}</td>
+        <td>{{ p.setor }}</td>
+        <td>{{ p.material.nome }}</td>
+        <td>{{ p.quantidade }}</td>
+        <td>{% if p.status == 'A' %}<span class="ok">Atendido</span>{% else %}<span class="sem">Recusado</span> ({{ p.motivo_recusa }}){% endif %}</td>
+        <td>{{ p.decidido_por.username }}</td>
+        <td>{{ p.decidido_em|date:"d/m/Y H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8">Nada decidido ainda.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

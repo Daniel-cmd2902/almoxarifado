@@ -1,0 +1,18 @@
+{% extends 'estoque/base.html' %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<section class="cartao cartao-estreito">
+  <h1>Entrar</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.errors %}
+      <p class="msg erro">Usuário ou senha incorretos. Confira e tente novamente.</p>
+    {% endif %}
+    <label for="id_username">Usuário</label>
+    <input type="text" name="username" id="id_username" autofocus required>
+    <label for="id_password">Senha</label>
+    <input type="password" name="password" id="id_password" required>
+    <button type="submit" class="botao">Entrar</button>
+  </form>
+</section>
+{% endblock %}

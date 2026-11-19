@@ -1,0 +1,18 @@
+{% extends 'estoque/base.html' %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+<section class="cartao cartao-estreito">
+  <h1>{{ titulo }}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="msg erro">{{ e }}</p>{% endfor %}
+    {% for campo in form %}
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+      {% for e in campo.errors %}<p class="msg erro">{{ e }}</p>{% endfor %}
+    {% endfor %}
+    <button type="submit" class="botao">{{ botao }}</button>
+    <a href="{% url voltar %}">Cancelar</a>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'estoque/base.html' %}
+{% block titulo %}Catálogo{% endblock %}
+{% block conteudo %}
+<h1>Catálogo de materiais</h1>
+
+<form method="get" class="busca">
+  <input type="search" name="q" value="{{ busca }}" placeholder="Buscar por nome ou código">
+  <button type="submit" class="botao">Buscar</button>
+  {% if busca %}<a href="{% url 'catalogo' %}">Limpar</a>{% endif %}
+</form>
+
+<div class="tabela-rolagem">
+  <table>
+    <thead>
+      <tr><th>Código</th><th>Nome</th><th>Categoria</th><th>Unidade</th><th>Saldo</th><th>Situação</th></tr>
+    </thead>
+    <tbody>
+      {% for m in materiais %}
+      <tr>
+        <td>{{ m.codigo }}</td>
+        <td>{{ m.nome }}</td>
+        <td>{{ m.categoria }}</td>
+        <td>{{ m.unidade }}</td>
+        <td>{{ m.saldo }}</td>
+        <td>
+          {% if m.disponivel %}<span class="ok">Disponível</span>
+          {% else %}<span class="sem">Sem estoque</span>{% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">Nenhum material encontrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

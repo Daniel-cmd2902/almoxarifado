@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Almoxarifado{% endblock %} - IFPI Campus Pedro II</title>
+  <link rel="stylesheet" href="{% static 'estoque/estilo.css' %}?v=2">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <span class="marca">Almoxarifado IFPI</span>
+      {% if user.is_authenticated %}
+      <nav class="menu">
+        <a href="{% url 'catalogo' %}">Catálogo</a>
+        {% if user.is_staff %}
+          <a href="{% url 'gerencia_pedidos' %}">Pedidos</a>
+          <a href="{% url 'nova_entrada' %}">Entradas</a>
+          <a href="{% url 'materiais' %}">Materiais</a>
+          <a href="{% url 'solicitantes' %}">Solicitantes</a>
+          <a href="{% url 'movimentacoes' %}">Histórico</a>
+          <a href="/admin/">Admin</a>
+        {% else %}
+          <a href="{% url 'novo_pedido' %}">Novo pedido</a>
+          <a href="{% url 'meus_pedidos' %}">Meus pedidos</a>
+        {% endif %}
+        <form method="post" action="{% url 'logout' %}" class="form-sair">
+          {% csrf_token %}
+          <button type="submit">Sair ({{ user.username }})</button>
+        </form>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main class="conteudo">
+    {% for message in messages %}
+      <p class="msg {% if message.tags == 'error' %}erro{% else %}sucesso{% endif %}">{{ message }}</p>
+    {% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer class="rodape">
+    IFPI Campus Pedro II - 3º ano de Informática - Felipe, Daniel e João Emanoel
+  </footer>
+</body>
+</html>

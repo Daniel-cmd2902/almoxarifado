@@ -1,0 +1,8 @@
+﻿{% extends 'estoque/base.html' %}
+{% block conteudo %}
+<section class="cartao cartao-estreito">
+  <h1>Acesso negado</h1>
+  <p class="msg erro">Esta área é exclusiva da gerência.</p>
+  <a href="{% url 'catalogo' %}">Voltar ao catálogo</a>
+</section>
+{% endblock %}
